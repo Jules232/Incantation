@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>—</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            /* LIGNE DU FOND D'ÉCRAN (Peinture de forêt) */
+            background: url('https://i.postimg.cc/RFz4p4t0/antique-landscape-scenery-limited.jpg') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
+        }
+
+        .vintage-frame {
+            border: 6px solid #b8975a;
+            border-image: linear-gradient(to bottom right, #e2c98a, #8c6d31, #ffd984, #5c451a) 1;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+        }
+
+        .code-input {
+            font-family: 'Cinzel', serif;
+            background: rgba(15, 12, 8, 0.9);
+            border: 2px solid #8c6d31;
+            color: #ffd984;
+            text-align: center;
+            font-size: 2.25rem;
+            border-radius: 4px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: #ffd984;
+        }
+
+        .shake { animation: shake 0.4s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .fade-in { animation: fadeIn 0.8s forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-center items-center px-4 select-none">
+
+    <div id="page-1" class="fade-in w-full max-w-4xl flex flex-col items-center justify-center gap-12">
+        <div class="grid grid-cols-3 gap-3 md:gap-6 w-full">
+            <div class="aspect-square w-full overflow-hidden vintage-frame bg-stone-900">
+                <img src="https://i.postimg.cc/Xq3h6PH4/20260701-181446.avif" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-square w-full overflow-hidden vintage-frame bg-stone-900">
+                <img src="https://i.postimg.cc/SN4YYb1w/20260701-181502.avif" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-square w-full overflow-hidden vintage-frame bg-stone-900">
+                <img src="https://i.postimg.cc/k5LBn0t1/20260701-181606.avif" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <button onclick="changePage(2)" class="focus:outline-none p-4 opacity-60 hover:opacity-100 transition-opacity">
+            <svg class="w-8 h-8 text-[#ffd984] animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 13l-7 7-7-7" />
+            </svg>
+        </button>
+    </div>
+
+    <div id="page-2" class="hidden w-full max-w-xs mx-auto">
+        <div id="lock-box" class="bg-black/80 border-2 border-[#8c6d31]/60 p-8 rounded shadow-2xl text-center backdrop-blur-sm">
+            <div class="flex justify-center gap-3 mb-6">
+                <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" id="digit-1" onkeyup="moveFocus(this, 'digit-2')" class="code-input w-14 h-16" autocomplete="off">
+                <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" id="digit-2" onkeyup="moveFocus(this, 'digit-3')" class="code-input w-14 h-16" autocomplete="off">
+                <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" id="digit-3" onkeyup="checkAndSubmit(this)" class="code-input w-14 h-16" autocomplete="off">
+            </div>
+            
+            <div class="flex justify-start">
+                <button onclick="changePage(1)" class="opacity-50 hover:opacity-100 transition-opacity focus:outline-none text-[#ffd984]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-3" class="hidden w-full max-w-md mx-auto">
+        <div class="bg-black/80 border-2 border-[#b8975a] p-8 rounded shadow-2xl text-center backdrop-blur-sm fade-in">
+            <div style="font-family: 'Cinzel', serif;" id="coords" class="text-xl md:text-2xl text-[#ffd984] tracking-wider mb-6 select-all">
+                47.112945,3.726846
+            </div>
+            
+            <button id="copy-btn" onclick="copyCoordinates()" class="focus:outline-none opacity-60 hover:opacity-100 transition-all p-2 rounded">
+                <svg id="copy-icon" class="w-6 h-6 text-[#b8975a] mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function changePage(num) {
+            document.getElementById('page-1').classList.add('hidden');
+            document.getElementById('page-2').classList.add('hidden');
+            document.getElementById('page-3').classList.add('hidden');
+            const target = document.getElementById(`page-${num}`);
+            target.classList.remove('hidden');
+            target.classList.add('fade-in');
+            if (num === 2) document.getElementById('digit-1').focus();
+        }
+
+        function moveFocus(current, nextId) {
+            current.value = current.value.replace(/[^0-9]/g, '');
+            if (current.value.length >= 1) document.getElementById(nextId).focus();
+        }
+
+        function checkAndSubmit(current) {
+            current.value = current.value.replace(/[^0-9]/g, '');
+            if (current.value.length >= 1) validateCode();
+        }
+
+        function validateCode() {
+            const code = document.getElementById('digit-1').value + document.getElementById('digit-2').value + document.getElementById('digit-3').value;
+            if (code === "685") {
+                changePage(3);
+            } else {
+                const box = document.getElementById('lock-box');
+                box.classList.remove('shake');
+                void box.offsetWidth;
+                box.classList.add('shake');
+                document.getElementById('digit-1').value = '';
+                document.getElementById('digit-2').value = '';
+                document.getElementById('digit-3').value = '';
+                document.getElementById('digit-1').focus();
+            }
+        }
+
+        function copyCoordinates() {
+            const text = document.getElementById('coords').innerText.trim();
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            if(document.execCommand('copy')) {
+                const btn = document.getElementById('copy-btn');
+                btn.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+                setTimeout(() => btn.style.backgroundColor = 'transparent', 1000);
+            }
+            document.body.removeChild(el);
+        }
+    </script>
+</body>
+</html>
